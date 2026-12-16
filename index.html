@@ -8,6 +8,10 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Un evento ficticio · Web</title>
 
+    <!-- ICONO DE LA PESTAÑA DEL NAVEGADOR (FAVICON) -->
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2220%22%20fill=%22%23286D65%22/%3E%3Cpath%20d=%22M50%2090V23M50%2066C24%2068%2017%2051%2018%2042C37%2042%2048%2052%2050%2066ZM50%2054C77%2055%2084%2039%2083%2029C65%2030%2053%2040%2050%2054ZM50%2043C32%2040%2028%2025%2031%2016C44%2020%2050%2032%2050%2043ZM50%2031C61%2023%2062%2012%2057%205C48%2013%2047%2024%2050%2031ZM50%2079C67%2080%2078%2071%2080%2061C66%2060%2056%2068%2050%2079Z%22%20fill=%22none%22%20stroke=%22%23F0FAF8%22%20stroke-width=%224%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+
     <style>
       /* ========================================
          1. PALETA DE COLORES
@@ -68,17 +72,6 @@
         place-items: center;
         text-align: center;
         padding: 56px 24px;
-        position: relative;
-        isolation: isolate;
-      }
-
-      .hero:before {
-        content: '';
-        position: absolute;
-        inset: 18px;
-        border: 1px solid var(--line);
-        z-index: -1;
-        pointer-events: none;
       }
 
       .hero-inner {
@@ -119,7 +112,10 @@
 
       .button {
         display: inline-block;
-        border: 1px solid currentColor;
+        border: 0;
+        background: var(--green);
+        color: var(--paper);
+        font-family: inherit;
         padding: 13px 23px;
         text-decoration: none;
         text-transform: uppercase;
@@ -130,8 +126,8 @@
       }
 
       .button:hover {
-        background: var(--green);
-        color: white;
+        background: var(--ink);
+        color: var(--paper);
       }
 
       /* 5. MENÚ DE NAVEGACIÓN */
@@ -145,7 +141,6 @@
         gap: clamp(12px, 3vw, 48px);
         flex-wrap: wrap;
         background: var(--paper);
-        border-block: 1px solid var(--line);
         padding: 17px 12px;
       }
 
@@ -209,7 +204,6 @@
       }
 
       .countdown > div {
-        border: 1px solid var(--line);
         padding: 22px 5px;
       }
 
@@ -248,12 +242,7 @@
         grid-template-columns: 86px 1fr;
         gap: 20px;
         padding: 20px 0;
-        border-top: 1px solid #ffffff50;
         align-items: baseline;
-      }
-
-      .slot:last-child {
-        border-bottom: 1px solid #ffffff50;
       }
 
       .slot time {
@@ -282,7 +271,6 @@
       }
 
       .details > div {
-        border: 1px solid var(--line);
         padding: 28px 18px;
       }
 
@@ -312,7 +300,6 @@
       .action-button:disabled {
         background: var(--sage);
         color: var(--ink);
-        border-color: var(--line);
         cursor: not-allowed;
       }
 
@@ -352,11 +339,30 @@
 
       /* 13. ADAPTACIÓN A TELÉFONOS MÓVILES */
 
-      @media (max-width: 500px) {
-        .hero:before {
-          inset: 10px;
+      @media (max-width: 767px) {
+        html {
+          scroll-padding-top: 112px;
         }
 
+        .nav {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 4px 8px;
+          padding: 8px 12px;
+          text-align: center;
+        }
+
+        .nav a {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 36px;
+          font-size: .64rem;
+          letter-spacing: .04em;
+        }
+      }
+
+      @media (max-width: 500px) {
         .details {
           grid-template-columns: 1fr;
           gap: 14px;
@@ -365,20 +371,6 @@
         .slot {
           grid-template-columns: 65px 1fr;
           gap: 12px;
-        }
-
-        html {
-          scroll-padding-top: 100px;
-        }
-
-        .nav {
-          flex-wrap: wrap;
-          gap: 8px 12px;
-        }
-
-        .nav a {
-          font-size: .64rem;
-          letter-spacing: .04em;
         }
 
         .countdown {
@@ -429,7 +421,7 @@
           <path d="M50 90V23M50 66C24 68 17 51 18 42C37 42 48 52 50 66ZM50 54C77 55 84 39 83 29C65 30 53 40 50 54ZM50 43C32 40 28 25 31 16C44 20 50 32 50 43ZM50 31C61 23 62 12 57 5C48 13 47 24 50 31ZM50 79C67 80 78 71 80 61C66 60 56 68 50 79Z"/>
         </svg>
 
-        <p class="eyebrow">Una web · Proyecto de ejemplo</p>
+        <p class="eyebrow">Evento ficticio · 02 de octubre de 2031</p>
 
         <h1>Un evento<br><em>ficticio</em></h1>
 
@@ -497,11 +489,11 @@
       <section class="section" id="evento">
         <div class="wrap reveal">
           <p class="eyebrow">01 / La celebración</p>
-          <h2>Nos encontramos</h2>
+          <h2>Nos encontramos.</h2>
           <p>
-            Un evento ficticio, sin compromisos, sin compañía.
-            Y la excusa perfecta para descubrir cómo funciona
-            mi primera página web.
+            Una celebración íntima, sin prisas, rodeados de buena compañía.
+            Esta es una invitación ficticia para descubrir cómo funciona
+            nuestra primera página web.
           </p>
         </div>
       </section>
@@ -510,7 +502,7 @@
       <section class="section dark" id="programa">
         <div class="wrap reveal">
           <p class="eyebrow">02 / El programa</p>
-          <h2>El ritmo del evento</h2>
+          <h2>El ritmo de la tarde.</h2>
 
           <div class="schedule">
             <div class="slot">
@@ -555,7 +547,7 @@
 
             <div>
               <h3>Dónde</h3>
-              <p id="lugar-evento">Madrid ¿Dónde sino?</p>
+              <p id="lugar-evento">Lugar por definir</p>
             </div>
           </div>
 
@@ -578,7 +570,7 @@
           <h2>¿Cuento contigo?</h2>
           <p>
             Me encantaría compartir este día contigo.
-            Confirma tu asistencia a través del siguiente formulario.
+            Confímame tu asistencia a través del siguiente formulario.
           </p>
 
           <a class="button action-button" id="enlace-formulario"
@@ -604,7 +596,7 @@
           <p class="eyebrow">05 / Contacto</p>
           <h2>Estamos en contacto.</h2>
           <p>
-            Si tienes alguna duda sobre el evento, escribeme por WhatsApp.
+            Si tienes alguna duda sobre el evento, escríbeme por WhatsApp.
           </p>
 
           <a class="button action-button" id="enlace-whatsapp"
@@ -628,7 +620,7 @@
       <section class="section">
         <div class="wrap reveal">
           <p class="eyebrow">Hasta pronto</p>
-          <h2>Lo mejor está por llegar</h2>
+          <h2>Lo mejor está por llegar.</h2>
           <a class="button" href="#inicio">Volver al inicio ↑</a>
         </div>
       </section>
@@ -750,7 +742,7 @@
 
       const tituloEvento = 'Evento ficticio';
       const duracionEventoHoras = 6;
-      const descripcionEvento = 'Celebración ficticia · Web de demostración.';
+      const descripcionEvento = 'Evento ficticio · 02 de octubre de 2031';
       const lugarEvento = document.getElementById('lugar-evento').textContent.trim();
 
       function formatoFechaCalendario(fecha) {
@@ -787,7 +779,7 @@
       // El número será público, igual que el resto del código de GitHub.
 
       const telefonoWhatsApp = '';
-      const mensajeWhatsApp = '¡Hola! Tengo una duda sobre el evento ficticio.';
+      const mensajeWhatsApp = '¡Hola! ¡Qué ganas de tu evento ficticio! Tengo una duda.';
 
       if (/^[1-9]\d{6,14}$/.test(telefonoWhatsApp)) {
         const urlWhatsApp = new URL('https://wa.me/' + telefonoWhatsApp);
