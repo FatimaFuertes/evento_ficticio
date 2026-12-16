@@ -4,9 +4,9 @@
     <!-- CONFIGURACIÓN DE LA PÁGINA -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Una invitación digital de demostración para un evento ficticio.">
+    <meta name="description" content="Una web informativa para un evento ficticio.">
     <meta name="robots" content="noindex, nofollow">
-    <title>Un evento ficticio · Invitación de ejemplo</title>
+    <title>Un evento ficticio · Web</title>
 
     <style>
       /* ========================================
@@ -142,7 +142,8 @@
         z-index: 2;
         display: flex;
         justify-content: center;
-        gap: clamp(12px, 4vw, 48px);
+        gap: clamp(12px, 3vw, 48px);
+        flex-wrap: wrap;
         background: var(--paper);
         border-block: 1px solid var(--line);
         padding: 17px 12px;
@@ -295,7 +296,36 @@
         margin-top: 22px !important;
       }
 
-      /* 10. PIE DE PÁGINA */
+      /* 10. CONFIRMACIÓN, CALENDARIO Y CONTACTO */
+
+      .action-button {
+        margin-top: 30px;
+        background: var(--green);
+        color: var(--paper);
+        font-family: inherit;
+      }
+
+      .action-button:hover:not(:disabled) {
+        background: var(--ink);
+      }
+
+      .action-button:disabled {
+        background: var(--sage);
+        color: var(--ink);
+        border-color: var(--line);
+        cursor: not-allowed;
+      }
+
+      .action-button[hidden] {
+        display: none;
+      }
+
+      .action-status {
+        font-size: .85rem;
+        margin-top: 14px !important;
+      }
+
+      /* 11. PIE DE PÁGINA */
 
       .footer {
         padding: 26px 20px;
@@ -304,7 +334,7 @@
         letter-spacing: .08em;
       }
 
-      /* 11. ANIMACIONES AL DESPLAZARSE */
+      /* 12. ANIMACIONES AL DESPLAZARSE */
 
       .reveal {
         opacity: 1;
@@ -320,7 +350,7 @@
         transition: opacity .7s ease, transform .7s ease;
       }
 
-      /* 12. ADAPTACIÓN A TELÉFONOS MÓVILES */
+      /* 13. ADAPTACIÓN A TELÉFONOS MÓVILES */
 
       @media (max-width: 500px) {
         .hero:before {
@@ -335,6 +365,15 @@
         .slot {
           grid-template-columns: 65px 1fr;
           gap: 12px;
+        }
+
+        html {
+          scroll-padding-top: 100px;
+        }
+
+        .nav {
+          flex-wrap: wrap;
+          gap: 8px 12px;
         }
 
         .nav a {
@@ -360,7 +399,7 @@
         }
       }
 
-      /* 13. ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
+      /* 14. ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
 
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -390,13 +429,12 @@
           <path d="M50 90V23M50 66C24 68 17 51 18 42C37 42 48 52 50 66ZM50 54C77 55 84 39 83 29C65 30 53 40 50 54ZM50 43C32 40 28 25 31 16C44 20 50 32 50 43ZM50 31C61 23 62 12 57 5C48 13 47 24 50 31ZM50 79C67 80 78 71 80 61C66 60 56 68 50 79Z"/>
         </svg>
 
-        <p class="eyebrow">Una invitación · Proyecto de ejemplo</p>
+        <p class="eyebrow">Una web · Proyecto de ejemplo</p>
 
         <h1>Un evento<br><em>ficticio</em></h1>
 
         <p class="lead">
-          Hay momentos que merecen celebrarse. Una tarde para reunirnos,
-          compartir y crear nuevos recuerdos.
+          Hay momentos que merecen celebrarse. Y mi evento ficticio, más.
         </p>
 
         <a class="button" href="#evento">Descubrir el evento ↓</a>
@@ -410,6 +448,8 @@
       <a href="#evento">El evento</a>
       <a href="#programa">Programa</a>
       <a href="#detalles">Detalles</a>
+      <a href="#confirmacion">Confirmación</a>
+      <a href="#contacto">Contacto</a>
     </nav>
 
     <main>
@@ -459,19 +499,18 @@
           <p class="eyebrow">01 / La celebración</p>
           <h2>Nos encontramos.</h2>
           <p>
-            Una celebración íntima, sin prisas, rodeados de buena compañía.
-            Esta es una invitación ficticia para descubrir cómo funciona
-            nuestra primera página web.
+            Un evento ficticio, sin compromisos, sin compañía.
+            Y la excusa perfecta para descubrir cómo funciona
+            mi primera página web.
           </p>
         </div>
       </section>
-
       <!-- 5. PROGRAMA -->
 
       <section class="section dark" id="programa">
         <div class="wrap reveal">
           <p class="eyebrow">02 / El programa</p>
-          <h2>El ritmo de la tarde.</h2>
+          <h2>El ritmo del evento</h2>
 
           <div class="schedule">
             <div class="slot">
@@ -516,26 +555,86 @@
 
             <div>
               <h3>Dónde</h3>
-              <p>Lugar por definir</p>
+              <p id="lugar-evento">Madrid ¿Dónde sino?</p>
             </div>
           </div>
+
+          <a class="button action-button" id="enlace-calendario"
+             target="_blank" rel="noopener noreferrer" hidden>
+            Añadir a Google Calendar ↗
+          </a>
+
+          <noscript>Activa JavaScript para añadir el evento al calendario.</noscript>
 
           <p class="note">Web de demostración. No corresponde a un evento real.</p>
         </div>
       </section>
 
-      <!-- 7. DESPEDIDA -->
+      <!-- 7. CONFIRMACIÓN DE ASISTENCIA -->
+
+      <section class="section" id="confirmacion">
+        <div class="wrap reveal">
+          <p class="eyebrow">04 / Confirmación de asistencia</p>
+          <h2>¿Cuento contigo?</h2>
+          <p>
+            Me encantaría compartir este día contigo.
+            Confirma tu asistencia a través del siguiente formulario.
+          </p>
+
+          <a class="button action-button" id="enlace-formulario"
+             target="_blank" rel="noopener noreferrer" hidden>
+            Confirmar asistencia ↗
+          </a>
+
+          <button class="button action-button" id="formulario-pendiente"
+                  type="button" disabled>
+            Confirmar asistencia
+          </button>
+
+          <p class="action-status" id="estado-formulario">
+            Formulario próximamente disponible.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. CONTACTO POR WHATSAPP -->
+
+      <section class="section sage" id="contacto">
+        <div class="wrap reveal">
+          <p class="eyebrow">05 / Contacto</p>
+          <h2>Estamos en contacto.</h2>
+          <p>
+            Si tienes alguna duda sobre el evento, escribeme por WhatsApp.
+          </p>
+
+          <a class="button action-button" id="enlace-whatsapp"
+             target="_blank" rel="noopener noreferrer" hidden>
+            Contactar por WhatsApp ↗
+          </a>
+
+          <button class="button action-button" id="whatsapp-pendiente"
+                  type="button" disabled>
+            Contactar por WhatsApp
+          </button>
+
+          <p class="action-status" id="estado-whatsapp">
+            Contacto próximamente disponible.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. DESPEDIDA -->
 
       <section class="section">
         <div class="wrap reveal">
           <p class="eyebrow">Hasta pronto</p>
-          <h2>Lo mejor está por llegar.</h2>
+          <h2>Lo mejor está por llegar</h2>
           <a class="button" href="#inicio">Volver al inicio ↑</a>
         </div>
       </section>
     </main>
 
-    <!-- 8. PIE DE PÁGINA -->
+    <!-- 10. PIE DE PÁGINA -->
 
     <footer class="footer">
       EVENTO FICTICIO · DISEÑO DE PRUEBA
@@ -613,6 +712,125 @@
       // Actualizar inmediatamente y después cada segundo.
       actualizarCuentaAtras();
       setInterval(actualizarCuentaAtras, 1000);
+
+      // 3. FORMULARIO DE CONFIRMACIÓN DE ASISTENCIA
+      // Pega el enlace público de Google Forms entre las comillas.
+
+      const enlaceFormulario = '';
+
+      if (enlaceFormulario.trim()) {
+        try {
+          const url = new URL(enlaceFormulario.trim());
+
+          const esGoogleForms = url.protocol === 'https:' && (
+            (url.hostname === 'forms.gle' && url.pathname.length > 1) ||
+            (url.hostname === 'docs.google.com' &&
+              url.pathname.startsWith('/forms/') &&
+              url.pathname.endsWith('/viewform'))
+          );
+
+          if (esGoogleForms) {
+            const boton = document.getElementById('enlace-formulario');
+
+            boton.href = url.href;
+            boton.hidden = false;
+
+            document.getElementById('formulario-pendiente').hidden = true;
+            document.getElementById('estado-formulario').textContent =
+              'El formulario se abrirá en una nueva pestaña.';
+          }
+        } catch (error) {
+          // Si el enlace no es válido, el botón permanece desactivado.
+        }
+      }
+
+      // 4. AÑADIR EVENTO A GOOGLE CALENDAR
+      // La fecha de inicio se obtiene de la misma etiqueta que la cuenta atrás.
+      // Cambia la duración en horas para ajustar la hora de finalización.
+
+      const tituloEvento = 'Evento ficticio';
+      const duracionEventoHoras = 6;
+      const descripcionEvento = 'Celebración ficticia · Web de demostración.';
+      const lugarEvento = document.getElementById('lugar-evento').textContent.trim();
+
+      function formatoFechaCalendario(fecha) {
+        return new Date(fecha).toISOString()
+          .replace(/[-:]/g, '')
+          .replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      if (Number.isFinite(fechaEvento) && duracionEventoHoras > 0) {
+        const fechaFin = fechaEvento + duracionEventoHoras * 60 * 60 * 1000;
+        const fechas = formatoFechaCalendario(fechaEvento) + '/' +
+          formatoFechaCalendario(fechaFin);
+
+        const urlCalendario = new URL('https://calendar.google.com/calendar/render');
+
+        urlCalendario.searchParams.set('action', 'TEMPLATE');
+        urlCalendario.searchParams.set('text', tituloEvento);
+        urlCalendario.searchParams.set('dates', fechas);
+        urlCalendario.searchParams.set('ctz', 'Europe/Madrid');
+        urlCalendario.searchParams.set('details', descripcionEvento);
+
+        if (lugarEvento && lugarEvento !== 'Lugar por definir') {
+          urlCalendario.searchParams.set('location', lugarEvento);
+        }
+
+        const botonCalendario = document.getElementById('enlace-calendario');
+
+        botonCalendario.href = urlCalendario.href;
+        botonCalendario.hidden = false;
+      }
+
+      // 5. CONTACTO POR WHATSAPP
+      // Introduce el teléfono con prefijo internacional, sin + ni espacios.
+      // El número será público, igual que el resto del código de GitHub.
+
+      const telefonoWhatsApp = '';
+      const mensajeWhatsApp = '¡Hola! Tengo una duda sobre el evento ficticio.';
+
+      if (/^[1-9]\d{6,14}$/.test(telefonoWhatsApp)) {
+        const urlWhatsApp = new URL('https://wa.me/' + telefonoWhatsApp);
+
+        urlWhatsApp.searchParams.set('text', mensajeWhatsApp);
+
+        const botonWhatsApp = document.getElementById('enlace-whatsapp');
+
+        botonWhatsApp.href = urlWhatsApp.href;
+        botonWhatsApp.hidden = false;
+
+        document.getElementById('whatsapp-pendiente').hidden = true;
+        document.getElementById('estado-whatsapp').textContent =
+          'Podrás revisar el mensaje antes de enviarlo.';
+      }
+
+      // 6. NAVEGACIÓN INTERNA SIN CAMBIAR LA DIRECCIÓN WEB
+      // Conservamos los enlaces con # para que funcionen incluso sin JavaScript.
+      // Con JavaScript activo, desplazamos la página sin añadir el # a la URL.
+
+      document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+        enlace.addEventListener('click', evento => {
+          if (
+            evento.defaultPrevented || evento.button !== 0 ||
+            evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey
+          ) {
+            return;
+          }
+
+          const destino = document.getElementById(
+            enlace.getAttribute('href').slice(1)
+          );
+
+          if (!destino) {
+            return;
+          }
+
+          evento.preventDefault();
+          destino.setAttribute('tabindex', '-1');
+          destino.focus({ preventScroll: true });
+          destino.scrollIntoView({ block: 'start' });
+        });
+      });
     </script>
   </body>
 </html>
